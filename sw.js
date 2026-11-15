@@ -2,8 +2,8 @@
    Service worker · Rotación AP
    Para forzar una actualización en los móviles: sube el número de VERSION.
    ===================================================================== */
-var VERSION = 'rotacion-ap-v1';
-var CACHE_FUENTES = 'rotacion-ap-fonts-v2';
+var VERSION = 'rotacion-ap-v3';
+var CACHE_FUENTES = 'rotacion-ap-fonts-v1';
 
 var ARCHIVOS = [
   './',

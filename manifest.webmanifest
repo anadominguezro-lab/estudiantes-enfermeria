@@ -1,7 +1,7 @@
 {
-  "name": "Rotación AP · Palma Norte",
+  "name": "Rotación AP · Guía de rotación en Atención Primaria",
   "short_name": "Rotación AP",
-  "description": "Apuntes para estudiantes de enfermería en rotación por Atención Primaria. Centro de Salud Palma Norte.",
+  "description": "Guía de rotación en Atención Primaria para estudiantes de enfermería: apuntes por bloques, checklist de competencias y uso sin conexión.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

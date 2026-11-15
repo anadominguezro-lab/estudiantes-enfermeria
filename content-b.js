@@ -212,7 +212,7 @@ window.BLOQUES.push({
   tapon: "amarillo",
   color: "#C48C12",
   titulo: "Pediatría en Primaria",
-  sub: "Más de la mitad del cupo de este centro. Aquí no se atiende a adultos pequeños.",
+  sub: "Una parte importante del cupo. Aquí no se atiende a adultos pequeños.",
   semana: "Semana 4",
   temas: [
 
@@ -281,7 +281,7 @@ Muchas madres y padres viven el percentil como una nota de examen. Explica que e
 ` },
 
   { id:"vac-infantil", titulo:"Vacunación infantil", min:8, html:`
-<p>En este centro, la vacunación infantil tiene agenda propia. Vas a vacunar a muchos niños en pocas semanas: es la técnica en la que más vas a mejorar durante la rotación, y también en la que más vas a aprender sobre comunicación con familias.</p>
+<p>La vacunación infantil tiene agenda propia. Vas a vacunar a muchos niños en pocas semanas: es la técnica en la que más vas a mejorar durante la rotación, y también en la que más vas a aprender sobre comunicación con familias.</p>
 
 <h3>Zonas de inyección por edad</h3>
 <ul>

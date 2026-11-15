@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Icono de Rotación AP: tapón de tubo violeta sobre fondo claro.
+       Los PNG se generan con tools/make-icons.py (mismo dibujo). -->
+  <rect width="512" height="512" fill="#EDF1EF"/>
+  <!-- cuerpo del tubo -->
+  <path d="M182 186 h148 v114 a74 74 0 0 1 -148 0 z" fill="#FFFFFF" stroke="#131E1A" stroke-width="13" stroke-linejoin="round"/>
+  <!-- líquido -->
+  <path d="M188.5 330 h135 v-30 a67.5 67.5 0 0 1 -135 0 z" fill="#B9A7DC"/>
+  <!-- brillo -->
+  <rect x="202" y="210" width="10" height="150" rx="5" fill="#FFFFFF" opacity="0.55"/>
+  <!-- cuello del tapón -->
+  <rect x="190" y="190" width="132" height="32" rx="6" fill="#543B82"/>
+  <!-- tapón -->
+  <rect x="164" y="106" width="184" height="88" rx="22" fill="#6C4FA1"/>
+  <rect x="174" y="112" width="164" height="16" rx="8" fill="#8E74BD" opacity="0.85"/>
+</svg>

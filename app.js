@@ -1,5 +1,5 @@
 /* =====================================================================
-   Rotación AP · Palma Norte — lógica de la app
+   Rotación AP · Guía de rotación en Atención Primaria — lógica de la app
    Vanilla JS, sin build. Rutas por hash, estado en localStorage.
    ===================================================================== */
 (function () {
@@ -227,7 +227,7 @@
 
     return '' +
       '<section class="hero">' +
-      '<p class="eyebrow">Centro de Salud Palma Norte · Apuntes para estudiantes de enfermería</p>' +
+      '<p class="eyebrow">Apuntes para estudiantes de enfermería · Atención Primaria</p>' +
       '<h1>Tu rotación en Atención Primaria</h1>' +
       '<p>Seis semanas, nueve bloques. Lo que vas a ver, lo que se espera de ti y cómo llevar la cuenta.</p>' +
       '</section>' +
@@ -238,7 +238,7 @@
       '<h2 class="section-title">Cronograma de la rotación</h2>' +
       '<div class="card crono-wrap"><table class="crono"><thead><tr><th>Sem.</th><th>Foco</th><th>Hito</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       instalar +
-      '<p class="disclaimer">Material docente elaborado por la tutora. No sustituye los protocolos vigentes del centro ni del SERMAS. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.</p>';
+      '<p class="disclaimer">Material docente elaborado por tu tutora. No sustituye los protocolos vigentes de tu centro ni del SERMAS. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.</p>';
   }
 
   /* ---------- Vista: Guía ---------- */
@@ -253,7 +253,7 @@
         '<div class="meta"><span>' + esc(b.semana) + '</span><span class="progress" aria-hidden="true"><span style="width:' + pct + '%"></span></span><span>' + p.hechos + ' de ' + p.total + ' temas leídos</span></div>' +
         '</a>';
     }).join('');
-    return '<p class="eyebrow">Guía · 9 bloques</p><div class="bloques">' + cards + '</div>';
+    return '<h1 class="sr-only">Guía de la rotación</h1><p class="eyebrow">Guía · 9 bloques</p><div class="bloques">' + cards + '</div>';
   }
 
   function vistaBloque(b) {
@@ -417,7 +417,7 @@
         '<ul class="list-plain">' + items + '</ul></section>';
     }).join('');
 
-    return '<section class="cl-intro">' +
+    return '<h1 class="sr-only">Checklist de competencias</h1><section class="cl-intro">' +
       '<p class="eyebrow">Checklist de competencias</p>' +
       '<p>Esta lista te dice qué se espera que hayas observado o hecho al terminar. Márcala tú misma para llevar la cuenta; la evaluación la hace tu tutora.</p>' +
       '<div class="legend" aria-label="Leyenda de niveles"><span>' + etiquetaNivel('O') + ' observar</span><span>' + etiquetaNivel('A') + ' hacer acompañada</span><span>' + etiquetaNivel('S') + ' hacer con supervisión indirecta</span></div>' +
@@ -467,17 +467,17 @@
 
     return '<h1>Checklist de competencias · Rotación de Atención Primaria</h1>' +
       '<div class="pc-meta">' +
-      '<div><span class="lbl">Alumna</span> ____________________________</div>' +
-      '<div><span class="lbl">Tutora</span> Ana Domínguez Rodríguez</div>' +
-      '<div><span class="lbl">Centro</span> Centro de Salud Palma Norte</div>' +
-      '<div><span class="lbl">Fechas de rotación</span> ______________________</div>' +
+      '<div><span class="lbl">Alumna:</span></div>' +
+      '<div><span class="lbl">Tutora:</span></div>' +
+      '<div><span class="lbl">Centro de salud:</span></div>' +
+      '<div><span class="lbl">Fechas de rotación:</span></div>' +
       '</div>' +
       '<p class="pc-legend">Nivel esperado al final de la rotación: O = observar · A = hacer acompañada · S = hacer con supervisión indirecta. La columna «Alumna» refleja lo que la alumna ha marcado en la app; «Validado tutora» se rellena a mano.</p>' +
       '<p class="pc-summary">Marcadas por la alumna: ' + tot.hechos + ' de ' + tot.total + ' · Exportado el ' + esc(hoy) + '</p>' +
       grupos +
       '<div class="pc-sign"><div>Firma de la alumna<div class="space"></div><div class="date">Fecha: ____ / ____ / ________</div></div>' +
       '<div>Firma de la tutora<div class="space"></div><div class="date">Fecha: ____ / ____ / ________</div></div></div>' +
-      '<p class="pc-foot">Material docente · Centro de Salud Palma Norte · No sustituye los protocolos vigentes ni la evaluación oficial.</p>';
+      '<p class="pc-foot">Material docente · No sustituye los protocolos vigentes ni la evaluación oficial.</p>';
   }
 
   function exportarChecklist() {
@@ -547,7 +547,7 @@
   function asegurarIndice() { if (!INDICE) construirIndice(); }
 
   function vistaBuscar() {
-    return '<div class="search-box"><label class="sr-only" for="q">Buscar en la guía</label>' +
+    return '<h1 class="sr-only">Buscar en la guía</h1><div class="search-box"><label class="sr-only" for="q">Buscar en la guía</label>' +
       '<input id="q" type="search" placeholder="Buscar en la guía…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + esc(estadoBusqueda.q) + '">' +
       '<button type="button" class="clear" data-action="clear-search" aria-label="Borrar búsqueda"' + (estadoBusqueda.q ? '' : ' hidden') + '><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>' +
       '<p class="search-status" id="search-status" aria-live="polite"></p>' +
