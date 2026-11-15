@@ -415,8 +415,8 @@ window.BLOQUES.push({
 <h4>3. Intervención comunitaria</h4>
 <p>Trabajo conjunto con otros agentes del territorio —ayuntamiento, colegios, servicios sociales, asociaciones de vecinos, centros de mayores— sobre un problema de salud de la comunidad. Requiere conocer el barrio y sus recursos, y participar en las estructuras que existan (mesas de salud, consejos de salud). Es una actividad recogida en la Cartera de Servicios.</p>
 
-<div class="callout truco"><span class="lbl">Malasaña</span>
-Este centro está en un barrio con mucha vida comunitaria y mucha diversidad. Pregunta qué grupos se hacen en el centro, qué relación hay con los recursos del barrio y si hay un mapa de activos. Si puedes asistir a una sesión grupal durante la rotación, hazlo.</div>
+<div class="callout truco"><span class="lbl">En tu barrio</span>
+Pregunta qué grupos se hacen en el centro, qué relación hay con los recursos del barrio y si hay un mapa de activos. Si puedes asistir a una sesión grupal durante la rotación, hazlo.</div>
 
 <h3>Referencias que te pueden servir</h3>
 <p>El Programa de Actividades Comunitarias en Atención Primaria (PACAP) de la semFYC y los materiales de la Escuela Madrileña de Salud recogen experiencias y metodología. Tu tutora te puede orientar sobre lo que se usa en el centro.</p>
