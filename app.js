@@ -26,6 +26,8 @@
 
   var BLOQUES = normalizarBloques(window.BLOQUES);
   var CHECKLIST = Array.isArray(window.CHECKLIST) ? window.CHECKLIST : [];
+  var LIBRO = window.LIBRO || {};
+  var AVISO = LIBRO.aviso || 'Material docente. No sustituye a los protocolos vigentes de cada centro ni a las guías de práctica clínica en vigor. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.';
   var BLOQUE_POR_ID = {};
   BLOQUES.forEach(function (b) { BLOQUE_POR_ID[b.id] = b; });
 
@@ -164,6 +166,8 @@
       vista = vistaChecklist(); titulo = 'Checklist'; imprimir = true; docTitle = 'Checklist';
     } else if (parts[0] === 'buscar') {
       vista = vistaBuscar(); titulo = 'Buscar'; docTitle = 'Buscar';
+    } else if (parts[0] === 'acerca') {
+      vista = vistaAcerca(); titulo = 'Sobre esta app'; docTitle = 'Sobre esta app'; padre = '#/inicio'; tab = 'inicio';
     } else {
       window.location.replace('#/inicio'); return;
     }
@@ -199,6 +203,9 @@
       asegurarIndice();
       renderResultados(estadoBusqueda.q);
     }
+    if (parts[0] === 'acerca') {
+      main.querySelectorAll('.content').forEach(function (c) { prepararContenido(c, null); });
+    }
   }
 
   /* ---------- Vista: Inicio ---------- */
@@ -230,6 +237,7 @@
       '<p class="eyebrow">Apuntes para estudiantes de enfermería · Atención Primaria</p>' +
       '<h1>Tu rotación en Atención Primaria</h1>' +
       '<p>Seis semanas, nueve bloques. Lo que vas a ver, lo que se espera de ti y cómo llevar la cuenta.</p>' +
+      (LIBRO.titulo ? '<p class="hero-libro">Basada en el libro <a href="#/acerca"><cite>' + esc(LIBRO.titulo) + '</cite></a>, de ' + esc(LIBRO.autora) + '.</p>' : '') +
       '</section>' +
       '<section class="gradilla" aria-label="Progreso por bloque">' +
       '<div class="gradilla-rack">' + tubos + '</div>' +
@@ -238,7 +246,8 @@
       '<h2 class="section-title">Cronograma de la rotación</h2>' +
       '<div class="card crono-wrap"><table class="crono"><thead><tr><th>Sem.</th><th>Foco</th><th>Hito</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       instalar +
-      '<p class="disclaimer">Material docente elaborado por tu tutora. No sustituye los protocolos vigentes de tu centro ni del SERMAS. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.</p>';
+      '<a class="card about-link" href="#/acerca"><span class="about-k">Sobre esta app</span><span class="about-t">Cómo usarla, el libro en el que se basa, fuentes y nota de la autora</span><span class="about-go" aria-hidden="true">→</span></a>' +
+      '<p class="disclaimer">' + esc(AVISO) + '</p>';
   }
 
   /* ---------- Vista: Guía ---------- */
@@ -246,7 +255,8 @@
     var cards = BLOQUES.map(function (b) {
       var p = progresoBloque(b);
       var pct = p.total ? Math.round(100 * p.hechos / p.total) : 0;
-      return '<a class="card bloque-card" href="#/guia/' + encodeURIComponent(b.id) + '" style="--bc:' + esc(b.color) + '">' +
+      return '<a class="card bloque-card' + (b.imagen ? ' has-img' : '') + '" href="#/guia/' + encodeURIComponent(b.id) + '" style="--bc:' + esc(b.color) + '">' +
+        (b.imagen ? '<span class="card-img" aria-hidden="true"><img src="' + esc(b.imagen) + '" alt="" loading="lazy" decoding="async"></span>' : '') +
         '<span class="num" aria-hidden="true">' + b.n + '</span>' +
         '<h2><span class="sr-only">Bloque ' + b.n + ': </span>' + esc(b.titulo) + '</h2>' +
         '<p class="sub">' + esc(b.sub) + '</p>' +
@@ -268,7 +278,8 @@
         '<span class="end"><span class="mins">' + (t.min || '?') + ' min</span></span>' +
         '</a></li>';
     }).join('');
-    return '<header class="bloque-head" style="--bc:' + esc(b.color) + '">' +
+    return '<header class="bloque-head' + (b.imagen ? ' has-img' : '') + '" style="--bc:' + esc(b.color) + '">' +
+      (b.imagen ? '<div class="bloque-banner" aria-hidden="true"><img src="' + esc(b.imagen) + '" alt="" decoding="async"></div>' : '') +
       '<p class="kicker">Bloque ' + b.n + ' · Tapón ' + esc(b.tapon) + '</p>' +
       '<h1>' + esc(b.titulo) + '</h1>' +
       '<p class="sub">' + esc(b.sub) + '</p>' +
@@ -314,6 +325,7 @@
       '<div class="reader-rule" aria-hidden="true"></div>' +
       '</header>' +
       '<div class="content">' + t.html + '</div>' +
+      fuentesBloque(b) +
       '<footer class="reader-foot">' +
       '<label class="check read-toggle card' + (cuando ? ' done' : '') + '"><input type="checkbox" id="read-toggle" data-clave="' + esc(clave) + '" data-bloque-n="' + b.n + '"' + (cuando ? ' checked' : '') + '>' +
       '<span class="check-text">He leído este tema<span class="when" id="read-when">' + (cuando ? 'Marcado el ' + esc(fechaCorta(cuando)) : 'Marca la casilla para llenar el tubo del bloque ' + b.n) + '</span></span></label>' +
@@ -323,6 +335,37 @@
       'Imprimir este tema</button></div>' +
       '</footer>' +
       '</article>';
+  }
+
+  function fuentesBloque(b) {
+    if (!b || !Array.isArray(b.fuentes) || !b.fuentes.length) return '';
+    var areas = b.fuentes.map(function (a) {
+      return '<p class="fuentes-area">' + esc(a.area) + '</p><ul>' + (a.refs || []).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>';
+    }).join('');
+    return '<details class="fuentes"><summary>Fuentes de este bloque</summary>' + areas +
+      '<p class="note">Se citan por su nombre y organismo, no por una edición concreta: consulta siempre la versión vigente.</p></details>';
+  }
+
+  /* ---------- Vista: Sobre esta app ---------- */
+  function vistaAcerca() {
+    var L = LIBRO;
+    var datos = '';
+    if (L.edicion) datos += '<div><dt>Edición</dt><dd>' + esc(L.edicion.replace(/^Primera edición: /, 'Primera, ')) + '</dd></div>';
+    if (L.isbn) datos += '<div><dt>ISBN</dt><dd>' + esc(L.isbn) + '</dd></div>';
+    if (L.depositoLegal) datos += '<div><dt>Depósito legal</dt><dd>' + esc(L.depositoLegal) + '</dd></div>';
+    return '<header class="acerca-head"><p class="eyebrow">Sobre esta app</p><h1>Basada en un libro</h1>' +
+      '<p class="muted">Los temas de la guía y sus figuras proceden de este libro.</p></header>' +
+      (L.titulo ? '<section class="card libro-card" aria-label="Datos del libro">' +
+        '<p class="libro-titulo"><cite>' + esc(L.titulo) + '</cite></p>' +
+        (L.subtitulo ? '<p class="libro-sub">' + esc(L.subtitulo) + '</p>' : '') +
+        '<p class="libro-autora">' + esc(L.autora || '') + (L.autoraDescripcion ? '<span>' + esc(L.autoraDescripcion) + '</span>' : '') + '</p>' +
+        '<dl class="libro-datos">' + datos + '</dl>' +
+        (L.autora ? '<p class="note">© ' + esc(L.autora) + '</p>' : '') +
+        '</section>' : '') +
+      (L.comoUsar ? '<h2 class="section-title">Cómo usar esta app</h2><div class="content">' + L.comoUsar + '</div>' : '') +
+      (L.fuentes ? '<h2 class="section-title">Fuentes</h2><div class="content">' + L.fuentes + '</div>' : '') +
+      (L.declaracionIA ? '<h2 class="section-title">Nota de la autora</h2><div class="content"><h3>Declaración de uso de inteligencia artificial</h3>' + L.declaracionIA + '</div>' : '') +
+      '<p class="disclaimer">' + esc(AVISO) + '</p>';
   }
 
   /* Transformaciones de presentación sobre el HTML del tema (no tocan los archivos de contenido). */
@@ -498,9 +541,21 @@
     setTimeout(function () { window.print(); }, 60);
   }
 
+  function cargarFiguras() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('figure.fig img'));
+    imgs.forEach(function (im) { im.loading = 'eager'; });
+    return Promise.all(imgs.map(function (im) {
+      if (im.complete && im.naturalWidth) return Promise.resolve();
+      return new Promise(function (ok) { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); });
+    }));
+  }
+
   function imprimirTema() {
     document.body.classList.remove('printing-checklist');
-    window.print();
+    var listo = false;
+    var imprimir = function () { if (listo) return; listo = true; window.print(); };
+    cargarFiguras().then(imprimir);
+    setTimeout(imprimir, 2500);
   }
 
   /* ---------- Vista: Buscar ---------- */
@@ -677,6 +732,8 @@
   });
 
   main.addEventListener('click', function (ev) {
+    var figImg = ev.target.closest && ev.target.closest('figure.fig img');
+    if (figImg) { abrirVisor(figImg); return; }
     var btn = ev.target.closest('[data-action]');
     if (!btn) return;
     var a = btn.getAttribute('data-action');
@@ -693,6 +750,39 @@
       renderResultados('');
     }
   });
+
+  /* ---------- Visor de figuras ---------- */
+  var visor = $('#visor');
+  function abrirVisor(img) {
+    var fig = img.closest('figure');
+    var cap = fig && fig.querySelector('figcaption');
+    if (!visor || typeof visor.showModal !== 'function') { window.open(img.currentSrc || img.src, '_blank'); return; }
+    var vi = $('#visor-img'), vc = $('#visor-cap');
+    vi.src = img.currentSrc || img.src; vi.alt = img.alt || '';
+    vc.innerHTML = cap ? cap.innerHTML : '';
+    visor.classList.remove('zoom');
+    var bz = $('#visor-zoom'); if (bz) { bz.setAttribute('aria-pressed', 'false'); bz.textContent = 'Ampliar'; }
+    visor.showModal();
+  }
+  if (visor) {
+    visor.addEventListener('click', function (ev) {
+      if (ev.target.closest('#visor-cerrar') || ev.target === visor) { visor.close(); return; }
+      if (ev.target.closest('#visor-zoom')) {
+        var on = visor.classList.toggle('zoom');
+        ev.target.closest('#visor-zoom').setAttribute('aria-pressed', on ? 'true' : 'false');
+        ev.target.closest('#visor-zoom').textContent = on ? 'Ajustar' : 'Ampliar';
+      }
+    });
+    visor.addEventListener('close', function () { var vi = $('#visor-img'); if (vi) vi.removeAttribute('src'); });
+  }
+
+  var fuentesAbiertas = [];
+  window.addEventListener('beforeprint', function () {
+    cargarFiguras();
+    fuentesAbiertas = [];
+    document.querySelectorAll('details.fuentes').forEach(function (d) { if (!d.open) { d.open = true; fuentesAbiertas.push(d); } });
+  });
+  window.addEventListener('afterprint', function () { fuentesAbiertas.forEach(function (d) { d.open = false; }); fuentesAbiertas = []; });
 
   btnBack.addEventListener('click', function () {
     var padre = rutaActual && rutaActual.padre;

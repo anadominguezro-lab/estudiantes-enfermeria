@@ -68,11 +68,24 @@
 <!-- Vista de impresión de la checklist (solo visible al exportar) -->
 <div id="print-checklist" class="print-checklist" aria-hidden="true"></div>
 
+<!-- Visor de figuras a pantalla completa -->
+<dialog id="visor" class="visor" aria-label="Figura ampliada">
+  <div class="visor-bar">
+    <button type="button" id="visor-zoom" class="visor-btn" aria-pressed="false">Ampliar</button>
+    <button type="button" id="visor-cerrar" class="visor-btn" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="visor-scroll"><img id="visor-img" alt=""></div>
+  <p class="visor-cap" id="visor-cap"></p>
+</dialog>
+
 <script src="./content-a.js"></script>
 <script src="./content-b.js"></script>
 <script src="./content-c.js"></script>
 <script src="./content-d.js"></script>
 <script src="./checklist.js"></script>
+<script src="./libro.js"></script>
 <script src="./app.js"></script>
 <script>
 // Registro del service worker con ruta relativa (la app vive en un subdirectorio de GitHub Pages).

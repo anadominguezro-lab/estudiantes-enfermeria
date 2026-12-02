@@ -2,7 +2,7 @@
    Service worker · Rotación AP
    Para forzar una actualización en los móviles: sube el número de VERSION.
    ===================================================================== */
-var VERSION = 'rotacion-ap-v3';
+var VERSION = 'rotacion-ap-v4';
 var CACHE_FUENTES = 'rotacion-ap-fonts-v1';
 
 var ARCHIVOS = [
@@ -15,7 +15,34 @@ var ARCHIVOS = [
   './content-c.js',
   './content-d.js',
   './checklist.js',
+  './libro.js',
   './manifest.webmanifest',
+  './img/fig-01.jpg',
+  './img/fig-02.jpg',
+  './img/fig-03.jpg',
+  './img/fig-04.jpg',
+  './img/fig-05.jpg',
+  './img/fig-06.jpg',
+  './img/fig-07.jpg',
+  './img/fig-08.jpg',
+  './img/fig-09.jpg',
+  './img/fig-10.jpg',
+  './img/fig-11.jpg',
+  './img/fig-12.jpg',
+  './img/fig-13.jpg',
+  './img/fig-14.jpg',
+  './img/fig-15.jpg',
+  './img/fig-16.jpg',
+  './img/fig-17.jpg',
+  './img/bloque-1.jpg',
+  './img/bloque-2.jpg',
+  './img/bloque-3.jpg',
+  './img/bloque-4.jpg',
+  './img/bloque-5.jpg',
+  './img/bloque-6.jpg',
+  './img/bloque-7.jpg',
+  './img/bloque-8.jpg',
+  './img/bloque-9.jpg',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png'
