@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## v4 — 2026-12-12 · Instrucciones de instalación
+
+- Inicio: la tarjeta «Instalar en el móvil» (iPhone y Android) vuelve a verse siempre. Antes desaparecía al abrir la app ya instalada; ahora, en ese caso, aparece plegada como «Ya está instalada en este móvil · Cómo instalarla en otro», para poder enseñársela a una compañera.
+- Pasos más detallados: en iPhone, dónde está *Compartir* si no se ve (botón ···) y el último toque en *Añadir*. En Android, la confirmación final.
+- «Sobre esta app»: nueva sección «Instalar en el móvil» con los mismos pasos, justo después de «Cómo usar esta app».
+- Caché `rotacion-ap-v5`.
+
 ## v3 — 2026-11-30 · Contenido del libro
 
 ### Contenido (`content-*.js`)

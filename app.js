@@ -208,6 +208,18 @@
     }
   }
 
+  /* Pasos para instalar la app (Inicio y «Sobre esta app»). */
+  var PASOS_INSTALAR =
+    '<p class="os">iPhone (Safari)</p><ol>' +
+    '<li>Toca <strong>Compartir</strong>, el cuadrado con la flecha. Si no lo ves, está dentro del botón&nbsp;<strong>···</strong>.</li>' +
+    '<li>Elige <strong>Añadir a pantalla de inicio</strong>. Si no aparece, desliza la lista hacia abajo.</li>' +
+    '<li>Toca <strong>Añadir</strong>.</li></ol>' +
+    '<p class="os">Android (Chrome)</p><ol>' +
+    '<li>Abre el menú&nbsp;<strong>⋮</strong>, arriba a la derecha.</li>' +
+    '<li>Toca <strong>Instalar app</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>' +
+    '<li>Confirma en el aviso que aparece.</li></ol>' +
+    '<p class="small muted install-nota">Ábrela una vez con conexión: a partir de ahí funciona sin datos.</p>';
+
   /* ---------- Vista: Inicio ---------- */
   function vistaInicio() {
     var tubos = BLOQUES.map(function (b) {
@@ -224,13 +236,14 @@
       return '<tr><td>S' + r[0] + '</td><td>' + esc(r[1]) + '</td><td class="hito">' + esc(r[2]) + '</td></tr>';
     }).join('');
 
-    var instalar = esStandalone() ? '' :
+    // Fuera de la app instalada: tarjeta abierta. Dentro: plegada, para enseñársela a otra persona.
+    var instalar = esStandalone() ?
+      '<details class="card install"><summary><span><strong>Ya está instalada en este móvil.</strong> ' +
+      '<span class="muted">Cómo instalarla en otro</span></span></summary>' + PASOS_INSTALAR + '</details>' :
       '<section class="card install" aria-labelledby="install-h">' +
       '<h2 id="install-h">Instalar en el móvil</h2>' +
       '<p class="small muted" style="margin:0">Así se abre como una app y funciona sin conexión.</p>' +
-      '<p class="os">iPhone (Safari)</p><ol><li>Toca <strong>Compartir</strong> (el cuadrado con la flecha).</li><li>Elige <strong>Añadir a pantalla de inicio</strong>.</li></ol>' +
-      '<p class="os">Android (Chrome)</p><ol><li>Abre el menú <strong>⋮</strong>.</li><li>Toca <strong>Instalar app</strong> o <strong>Añadir a pantalla de inicio</strong>.</li></ol>' +
-      '</section>';
+      PASOS_INSTALAR + '</section>';
 
     return '' +
       '<section class="hero">' +
@@ -363,6 +376,7 @@
         (L.autora ? '<p class="note">© ' + esc(L.autora) + '</p>' : '') +
         '</section>' : '') +
       (L.comoUsar ? '<h2 class="section-title">Cómo usar esta app</h2><div class="content">' + L.comoUsar + '</div>' : '') +
+      '<h2 class="section-title">Instalar en el móvil</h2><section class="card install" aria-label="Pasos para instalar la app">' + PASOS_INSTALAR + '</section>' +
       (L.fuentes ? '<h2 class="section-title">Fuentes</h2><div class="content">' + L.fuentes + '</div>' : '') +
       (L.declaracionIA ? '<h2 class="section-title">Nota de la autora</h2><div class="content"><h3>Declaración de uso de inteligencia artificial</h3>' + L.declaracionIA + '</div>' : '') +
       '<p class="disclaimer">' + esc(AVISO) + '</p>';

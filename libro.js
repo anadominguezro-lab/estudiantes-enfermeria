@@ -24,7 +24,7 @@ window.LIBRO = {
 <li><strong>Figuras.</strong> Tócalas para verlas a pantalla completa y ampliarlas.</li>
 <li><strong>Checklist.</strong> Lo que se espera que hayas observado o hecho al terminar, con su nivel: O (observar), A (hacer acompañada) o S (hacer con supervisión indirecta). Márcala tú; la evaluación la hace tu tutora. «Exportar para firma» prepara una hoja para imprimir o guardar en PDF.</li>
 <li><strong>Buscar.</strong> Encuentra cualquier palabra en todos los temas, sin necesidad de tildes.</li>
-<li><strong>Sin conexión.</strong> Instálala en la pantalla de inicio y ábrela una vez con conexión: después funciona sin datos.</li>
+<li><strong>Sin conexión.</strong> Instálala en la pantalla de inicio (los pasos para iPhone y Android están más abajo) y ábrela una vez con conexión: después funciona sin datos.</li>
 <li><strong>Imprimir.</strong> Cada tema se imprime limpio, en blanco y negro.</li>
 <li><strong>Tu progreso es privado.</strong> Lo que marcas se guarda solo en tu teléfono. No hay cuentas ni servidor.</li>
 </ul>

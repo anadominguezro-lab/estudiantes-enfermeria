@@ -56,7 +56,7 @@ Consejo: no cambies el `id` de un tema ni de un ítem de la checklist que ya est
 La app guarda una copia completa en el teléfono para funcionar sin conexión. Para que las alumnas reciban una versión nueva:
 
 1. Abre `sw.js`.
-2. Cambia el número de la línea `var VERSION = 'rotacion-ap-v4';` por el siguiente (`'rotacion-ap-v5'`, después `v6`, y así sucesivamente).
+2. Cambia el número de la línea `var VERSION = 'rotacion-ap-v5';` por el siguiente (`'rotacion-ap-v6'`, después `v7`, y así sucesivamente).
 3. Sube el archivo.
 
 La próxima vez que abran la app con conexión verán un aviso "Hay una versión nueva · Actualizar". Al pulsarlo se recarga con el contenido nuevo. Si no lo pulsan, se actualizará sola la siguiente vez que cierren del todo la app y la vuelvan a abrir.
@@ -70,9 +70,11 @@ Texto listo para copiar en un mensaje:
 >
 > Para tenerla como app en el móvil y que funcione sin conexión:
 >
-> **iPhone:** ábrela en Safari → toca el botón *Compartir* (el cuadrado con la flecha) → *Añadir a pantalla de inicio* → *Añadir*.
+> **iPhone:** ábrela en Safari → toca el botón *Compartir* (el cuadrado con la flecha; si no lo ves, está dentro del botón ···) → *Añadir a pantalla de inicio* → *Añadir*.
 >
-> **Android:** ábrela en Chrome → menú ⋮ (arriba a la derecha) → *Instalar app* o *Añadir a pantalla de inicio*.
+> **Android:** ábrela en Chrome → menú ⋮ (arriba a la derecha) → *Instalar app* o *Añadir a pantalla de inicio* → confirma.
+>
+> Los mismos pasos están en la portada de la app y en «Sobre esta app».
 >
 > Ábrela una vez con conexión para que se descargue entera. Después funciona sin datos. Lo que marques (temas leídos y checklist) se guarda solo en tu teléfono.
 
