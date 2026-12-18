@@ -8,6 +8,7 @@ window.LIBRO = {
   edicion: "Primera edición: diciembre de 2026",
   isbn: "978-84-09-95552-7",
   depositoLegal: "M-30074-2026",
+  contacto: "guiarotacionap@gmail.com",
   aviso: "Material docente. No sustituye a los protocolos vigentes de cada centro ni a las guías de práctica clínica en vigor. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.",
   comoUsar: `
 <p>Hay cifras que esta app no cierra: una dosis, un umbral, una edad o un intervalo que cambia de una comunidad a otra, de un laboratorio a otro o de una guía a la siguiente. Donde ocurre, el texto lo dice, explica <em>de qué</em> depende y remite al documento que manda. No es una cautela de trámite ni un hueco sin rellenar: una cifra de esas aprendida de memoria es un error esperando el día en que el material se quede viejo y tú sigas acordándote.</p>

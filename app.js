@@ -28,6 +28,7 @@
   var CHECKLIST = Array.isArray(window.CHECKLIST) ? window.CHECKLIST : [];
   var LIBRO = window.LIBRO || {};
   var AVISO = LIBRO.aviso || 'Material docente. No sustituye a los protocolos vigentes de cada centro ni a las guías de práctica clínica en vigor. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.';
+  var CONTACTO = LIBRO.contacto || '';   // se define en libro.js
   var BLOQUE_POR_ID = {};
   BLOQUES.forEach(function (b) { BLOQUE_POR_ID[b.id] = b; });
 
@@ -106,6 +107,13 @@
     try {
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     } catch (e) { return false; }
+  }
+
+  /* mailto de erratas: el asunto lleva ya el tema, para saber de dónde viene sin preguntar. */
+  function enlaceErrata(ref, titulo) {
+    return 'mailto:' + CONTACTO +
+      '?subject=' + encodeURIComponent('Errata en el tema ' + ref) +
+      '&body=' + encodeURIComponent('Tema ' + ref + ' \u00b7 ' + titulo + '\n\n');
   }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -346,6 +354,8 @@
       '<div class="reader-actions"><button type="button" class="btn" data-action="print">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H4V10h16v7h-3M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>' +
       'Imprimir este tema</button></div>' +
+      (CONTACTO ? '<p class="errata no-print"><a href="' + esc(enlaceErrata(b.n + '.' + (i + 1), t.titulo)) + '">' +
+        '\u00bfHas visto una errata en este tema?</a></p>' : '') +
       '</footer>' +
       '</article>';
   }
@@ -374,6 +384,12 @@
         '<p class="libro-autora">' + esc(L.autora || '') + (L.autoraDescripcion ? '<span>' + esc(L.autoraDescripcion) + '</span>' : '') + '</p>' +
         '<dl class="libro-datos">' + datos + '</dl>' +
         (L.autora ? '<p class="note">© ' + esc(L.autora) + '</p>' : '') +
+        '</section>' : '') +
+      (CONTACTO ? '<h2 class="section-title">Contacto</h2>' +
+        '<section class="card contacto">' +
+        '<p>Para avisar de una errata, o si eres tutora y quieres usar la gu\u00eda con tus estudiantes, escribe a ' +
+        '<a href="mailto:' + esc(CONTACTO) + '">' + esc(CONTACTO) + '</a>.</p>' +
+        '<p class="note">No es un canal de consulta cl\u00ednica: no env\u00edes informaci\u00f3n de pacientes.</p>' +
         '</section>' : '') +
       (L.comoUsar ? '<h2 class="section-title">Cómo usar esta app</h2><div class="content">' + L.comoUsar + '</div>' : '') +
       '<h2 class="section-title">Instalar en el móvil</h2><section class="card install" aria-label="Pasos para instalar la app">' + PASOS_INSTALAR + '</section>' +
