@@ -28,7 +28,6 @@
   var CHECKLIST = Array.isArray(window.CHECKLIST) ? window.CHECKLIST : [];
   var LIBRO = window.LIBRO || {};
   var AVISO = LIBRO.aviso || 'Material docente. No sustituye a los protocolos vigentes de cada centro ni a las guías de práctica clínica en vigor. Dosis, cifras y calendarios son referencias de estudio: confírmalos siempre con el documento oficial en vigor.';
-  var CONTACTO = LIBRO.contacto || '';   // se define en libro.js
   var BLOQUE_POR_ID = {};
   BLOQUES.forEach(function (b) { BLOQUE_POR_ID[b.id] = b; });
 
@@ -57,7 +56,53 @@
   /* ---------- Almacenamiento (siempre con try/catch) ---------- */
   var KEY_LEIDOS = 'rotacion-ap:leidos:v1';
   var KEY_CHECK = 'rotacion-ap:checklist:v1';
+  var CONTACTO = LIBRO.contacto || '';   // se define en libro.js
+  var KEY_TEXTO = 'rotacion-ap:texto:v1';
+  var TAMANOS = ['s', 'm', 'g'];
   var memoria = {};
+
+  /* Tamaño del texto de lectura. Va aparte del progreso: es una preferencia del
+     aparato, no del avance. 's' es el de siempre, para que quien no toque nada
+     no note ningún cambio. */
+  function tamanoTexto() {
+    var v = null;
+    try { v = window.localStorage.getItem(KEY_TEXTO); } catch (e) { /* bloqueado */ }
+    return TAMANOS.indexOf(v) >= 0 ? v : 's';
+  }
+
+  function aplicarTamano(t) {
+    if (TAMANOS.indexOf(t) < 0) t = 's';
+    if (t === 's') document.documentElement.removeAttribute('data-texto');
+    else document.documentElement.setAttribute('data-texto', t);
+    try { window.localStorage.setItem(KEY_TEXTO, t); } catch (e) { /* sin persistencia */ }
+    var grupo = document.querySelector('.text-size');
+    if (grupo) {
+      [].forEach.call(grupo.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-tam') === t ? 'true' : 'false');
+      });
+    }
+  }
+
+  /* mailto de erratas: el asunto lleva ya el tema, para saber de dónde viene sin preguntar. */
+  function enlaceErrata(ref, titulo) {
+    return 'mailto:' + CONTACTO +
+      '?subject=' + encodeURIComponent('Errata en el tema ' + ref) +
+      '&body=' + encodeURIComponent('Tema ' + ref + ' \u00b7 ' + titulo + '\n\n');
+  }
+
+  function controlTamano() {
+    var t = tamanoTexto();
+    function boton(tam, cls, aria) {
+      return '<button type="button" class="' + cls + '" data-action="texto" data-tam="' + tam + '"' +
+             ' aria-pressed="' + (t === tam ? 'true' : 'false') + '" aria-label="' + aria + '">A</button>';
+    }
+    return '<div class="text-size no-print" role="group" aria-label="Tamaño del texto">' +
+           '<span class="ts-lbl">Texto</span>' +
+           boton('s', 'ts-s', 'Texto normal') +
+           boton('m', 'ts-m', 'Texto grande') +
+           boton('g', 'ts-g', 'Texto muy grande') +
+           '</div>';
+  }
 
   function cargar(key) {
     try {
@@ -107,13 +152,6 @@
     try {
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     } catch (e) { return false; }
-  }
-
-  /* mailto de erratas: el asunto lleva ya el tema, para saber de dónde viene sin preguntar. */
-  function enlaceErrata(ref, titulo) {
-    return 'mailto:' + CONTACTO +
-      '?subject=' + encodeURIComponent('Errata en el tema ' + ref) +
-      '&body=' + encodeURIComponent('Tema ' + ref + ' \u00b7 ' + titulo + '\n\n');
   }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -342,7 +380,10 @@
       '<header class="reader-head">' +
       '<p class="kicker">Bloque ' + b.n + ' · Tema ' + b.n + '.' + (i + 1) + '</p>' +
       '<h1>' + esc(t.titulo) + '</h1>' +
+      '<div class="reader-meta">' +
       '<p class="meta">' + esc(b.titulo) + ' · ' + (t.min || '?') + ' min de lectura</p>' +
+      controlTamano() +
+      '</div>' +
       '<div class="reader-rule" aria-hidden="true"></div>' +
       '</header>' +
       '<div class="content">' + t.html + '</div>' +
@@ -351,11 +392,11 @@
       '<label class="check read-toggle card' + (cuando ? ' done' : '') + '"><input type="checkbox" id="read-toggle" data-clave="' + esc(clave) + '" data-bloque-n="' + b.n + '"' + (cuando ? ' checked' : '') + '>' +
       '<span class="check-text">He leído este tema<span class="when" id="read-when">' + (cuando ? 'Marcado el ' + esc(fechaCorta(cuando)) : 'Marca la casilla para llenar el tubo del bloque ' + b.n) + '</span></span></label>' +
       '<nav class="pager" aria-label="Navegación entre temas">' + prev + next + '</nav>' +
+      (CONTACTO ? '<p class="errata no-print"><a href="' + esc(enlaceErrata(b.n + '.' + (i + 1), t.titulo)) + '">' +
+        '\u00bfHas visto una errata en este tema?</a></p>' : '') +
       '<div class="reader-actions"><button type="button" class="btn" data-action="print">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H4V10h16v7h-3M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>' +
       'Imprimir este tema</button></div>' +
-      (CONTACTO ? '<p class="errata no-print"><a href="' + esc(enlaceErrata(b.n + '.' + (i + 1), t.titulo)) + '">' +
-        '\u00bfHas visto una errata en este tema?</a></p>' : '') +
       '</footer>' +
       '</article>';
   }
@@ -767,7 +808,8 @@
     var btn = ev.target.closest('[data-action]');
     if (!btn) return;
     var a = btn.getAttribute('data-action');
-    if (a === 'print') imprimirTema();
+    if (a === 'texto') aplicarTamano(btn.getAttribute('data-tam'));
+    else if (a === 'print') imprimirTema();
     else if (a === 'export') exportarChecklist();
     else if (a === 'reset') {
       if (window.confirm('¿Reiniciar la checklist? Se desmarcarán todos los ítems en este dispositivo.')) {
@@ -825,6 +867,7 @@
     if (rutaActual.parts[0] === 'checklist') exportarChecklist(); else imprimirTema();
   });
 
+  aplicarTamano(tamanoTexto());
   window.addEventListener('hashchange', router);
   router();
 
